@@ -23,9 +23,9 @@ const handler = async (event: { Records: SNSRecord[] }) => {
           message: notification.message,
           channel: notification.channel,
           sentAt: notification.sentAt,
-          storedAt: new Date().toISOString()
-        }
-      })
+          storedAt: new Date().toISOString(),
+        },
+      }),
     );
   }
 

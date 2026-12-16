@@ -7,7 +7,9 @@ type SNSRecord = {
 const handler = async (event: { Records: SNSRecord[] }) => {
   for (const record of event.Records) {
     const notification = JSON.parse(record.Sns.Message);
-    console.log(`[NOTIFICATION] Channel: ${notification.channel} | Subject: ${notification.subject} | Message: ${notification.message} | Sent: ${notification.sentAt}`);
+    console.log(
+      `[NOTIFICATION] Channel: ${notification.channel} | Subject: ${notification.subject} | Message: ${notification.message} | Sent: ${notification.sentAt}`,
+    );
   }
 
   return { statusCode: 200, body: 'Notifications logged' };

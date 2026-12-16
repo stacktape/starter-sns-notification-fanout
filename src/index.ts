@@ -22,8 +22,13 @@ app.post('/notify', async (c) => {
     new PublishCommand({
       TopicArn: topicArn,
       Subject: subject || 'Notification',
-      Message: JSON.stringify({ subject: subject || 'Notification', message, channel: channel || 'default', sentAt: new Date().toISOString() })
-    })
+      Message: JSON.stringify({
+        subject: subject || 'Notification',
+        message,
+        channel: channel || 'default',
+        sentAt: new Date().toISOString(),
+      }),
+    }),
   );
 
   return c.json({ message: 'Notification published to all subscribers' });
@@ -35,8 +40,6 @@ app.get('/notifications', async (c) => {
   return c.json({ notifications: result.Items || [] });
 });
 
-app.get('/', (c) =>
-  c.json({ service: 'sns-notification-fanout', endpoints: ['POST /notify', 'GET /notifications'] })
-);
+app.get('/', (c) => c.json({ service: 'sns-notification-fanout', endpoints: ['POST /notify', 'GET /notifications'] }));
 
 export const handler = handle(app);
